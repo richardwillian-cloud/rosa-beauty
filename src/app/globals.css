@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Identidade Rosa Beauty Concept — paleta oficial do briefing */
+@theme {
+  --color-cream: #fcf8f6;      /* branco quente */
+  --color-blush: #ead5d2;      /* rosa suave */
+  --color-nude: #d7bfb7;       /* nude */
+  --color-gold: #ad793e;       /* dourado (usar com moderação) */
+  --color-plum: #75505b;       /* ameixa */
+  --color-ink: #382d30;        /* texto escuro */
+  --color-ink-soft: #6b5a5f;   /* texto secundário (contraste AA sobre cream) */
+  --color-line: #e8d9d4;       /* bordas delicadas */
+  --color-success: #3f6b4f;
+  --color-danger: #9a3b3b;
+
+  --font-serif: "Cormorant Variable", "Cormorant", Georgia, serif;
+  --font-sans: "Jost Variable", "Jost", system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 10px 30px -18px rgb(117 80 91 / 0.35);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Em @layer base para que classes utilitárias (ex.: text-white no rodapé) possam sobrescrever. */
+@layer base {
+  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.12; color: var(--color-ink); }
+}
+
+:focus-visible { outline: 2px solid var(--color-plum); outline-offset: 3px; border-radius: 4px; }
+
+::selection { background: var(--color-blush); }
+
+/* Animações discretas */
+@keyframes rb-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rb-fade-up { animation: rb-fade-up .6s ease both; }
